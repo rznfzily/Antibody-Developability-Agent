@@ -1,0 +1,18 @@
+# Secrets (only .env.example is committed)
+.env
+!.env.example
+
+# Claude Code's local settings (the shared skill in .claude/skills is committed)
+.claude/settings.local.json
+
+# Project instructions (names the job application and employer; review before making public)
+CLAUDE.md
+
+# Tests
+tests/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

@@ -1,0 +1,80 @@
+{
+  "created": "2026-12-23",
+  "revision_note": "Revised 2026-12-23. Labels were first made by counting the worst 10% of antibodies per assay, with ties at the cutoff broken by file order. They now use the 90th percentile of the measured values on the bad end, so antibodies with the same value always get the same label. This was a definition fix made after seeing results, not a change chosen to improve any score.",
+  "source_file": "data/processed/outputs.csv",
+  "source_sha256": "0d07bf0f668fd19b47669e8b575274e8f5c700edf5ebe54f86d802411d11cd92",
+  "rule": "antibodies at or beyond the 90th percentile of the measured values, taken on the bad end of the assay, are risky (percentile taken within this dataset)",
+  "worst_fraction": 0.1,
+  "assays": {
+    "hic_rt": {
+      "description": "Hydrophobicity (HIC retention time)",
+      "risky_when": "high",
+      "cutoff": 3.177,
+      "n_measured": 244,
+      "n_risky": 25
+    },
+    "smac_rt": {
+      "description": "Nonspecific binding (SMAC retention time)",
+      "risky_when": "high",
+      "cutoff": 3.205000000000001,
+      "n_measured": 244,
+      "n_risky": 25
+    },
+    "acsins_ph7_4": {
+      "description": "Self-association, PBS pH 7.4",
+      "risky_when": "high",
+      "cutoff": 20.5625,
+      "n_measured": 244,
+      "n_risky": 26
+    },
+    "acsins_ph6_0": {
+      "description": "Self-association, histidine/arginine pH 6.0",
+      "risky_when": "high",
+      "cutoff": 4.505499999999997,
+      "n_measured": 244,
+      "n_risky": 25
+    },
+    "sec_monomer": {
+      "description": "Aggregation (percent monomer)",
+      "risky_when": "low",
+      "cutoff": 89.9,
+      "n_measured": 244,
+      "n_risky": 26
+    },
+    "tm1": {
+      "description": "First melting temperature",
+      "risky_when": "low",
+      "cutoff": 68.24600000000001,
+      "n_measured": 237,
+      "n_risky": 24
+    },
+    "tonset": {
+      "description": "Onset of thermal unfolding",
+      "risky_when": "low",
+      "cutoff": 57.37,
+      "n_measured": 237,
+      "n_risky": 25
+    },
+    "tm2": {
+      "description": "Second melting temperature",
+      "risky_when": "low",
+      "cutoff": 77.529,
+      "n_measured": 208,
+      "n_risky": 21
+    },
+    "polyreactivity_cho": {
+      "description": "Polyreactivity against CHO proteins",
+      "risky_when": "high",
+      "cutoff": 0.3815818010985516,
+      "n_measured": 197,
+      "n_risky": 20
+    },
+    "polyreactivity_ova": {
+      "description": "Polyreactivity against ovalbumin",
+      "risky_when": "high",
+      "cutoff": 0.3103903671094008,
+      "n_measured": 197,
+      "n_risky": 20
+    }
+  }
+}

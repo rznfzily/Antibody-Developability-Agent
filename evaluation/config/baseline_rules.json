@@ -1,0 +1,100 @@
+{
+  "created": "2026-12-27",
+  "source_file": "data/processed/tool_properties.csv",
+  "source_sha256": "bce0149b9341010c4bd28d7e7d86c02746ccaf6e101046d2fe001c542294af1e",
+  "boundary_rule": "the value at the top 10% of the feature over all 246 antibodies; no assay values used",
+  "boundary_fraction": 0.1,
+  "notes": "Pairings chosen from mechanism, but earlier exploratory runs had already shown charge and CDR hydrophobicity against the assays, so they are not fully blind. The SEC rule is mechanism only and untested. The rules for tm1, tonset and tm2 are placeholders added after the other rules had been scored, so that all ten assays have a baseline answer: the instability index of the joined VH and VL, chosen from mechanism and not tried against the thermal assays. Thermal stability depends mostly on the constant region, which VH and VL do not describe.",
+  "assays": {
+    "hic_rt": {
+      "description": "Hydrophobicity (HIC retention time)",
+      "feature": "cdr_gravy",
+      "risky_when": "high",
+      "boundary": -0.267,
+      "n_flagged": 25,
+      "basis": "mechanism",
+      "reason": "water-avoiding CDR loops stick to a hydrophobic column"
+    },
+    "smac_rt": {
+      "description": "Nonspecific binding (SMAC retention time)",
+      "feature": "cdr_gravy",
+      "risky_when": "high",
+      "boundary": -0.267,
+      "n_flagged": 25,
+      "basis": "mechanism",
+      "reason": "nonspecific stickiness involves hydrophobic contacts"
+    },
+    "acsins_ph7_4": {
+      "description": "Self-association, PBS pH 7.4",
+      "feature": "cdr_charge_ph7_4",
+      "risky_when": "high",
+      "boundary": 0.64,
+      "n_flagged": 25,
+      "basis": "mechanism",
+      "reason": "strongly charged CDR loops promote self-association; charge is taken at the pH of the assay buffer"
+    },
+    "acsins_ph6_0": {
+      "description": "Self-association, histidine/arginine pH 6.0",
+      "feature": "cdr_charge_ph6_0",
+      "risky_when": "high",
+      "boundary": 1.99,
+      "n_flagged": 26,
+      "basis": "mechanism",
+      "reason": "strongly charged CDR loops promote self-association; charge is taken at the pH of the assay buffer"
+    },
+    "sec_monomer": {
+      "description": "Aggregation (percent monomer)",
+      "feature": "cdr_gravy",
+      "risky_when": "high",
+      "boundary": -0.267,
+      "n_flagged": 25,
+      "basis": "mechanism only, untested",
+      "reason": "hydrophobic CDR patches may promote aggregation"
+    },
+    "tm1": {
+      "description": "First melting temperature",
+      "feature": "fv_instability_index",
+      "risky_when": "high",
+      "boundary": 47.275,
+      "n_flagged": 25,
+      "basis": "placeholder, weak mechanism, untested",
+      "reason": "a high instability index predicts a less stable protein; thermal stability really depends on the constant region, which is not described"
+    },
+    "tonset": {
+      "description": "Onset of thermal unfolding",
+      "feature": "fv_instability_index",
+      "risky_when": "high",
+      "boundary": 47.275,
+      "n_flagged": 25,
+      "basis": "placeholder, weak mechanism, untested",
+      "reason": "a high instability index predicts a less stable protein; thermal stability really depends on the constant region, which is not described"
+    },
+    "tm2": {
+      "description": "Second melting temperature",
+      "feature": "fv_instability_index",
+      "risky_when": "high",
+      "boundary": 47.275,
+      "n_flagged": 25,
+      "basis": "placeholder, weak mechanism, untested",
+      "reason": "a high instability index predicts a less stable protein; thermal stability really depends on the constant region, which is not described"
+    },
+    "polyreactivity_cho": {
+      "description": "Polyreactivity against CHO proteins",
+      "feature": "cdr_charge_ph7_4",
+      "risky_when": "high",
+      "boundary": 0.64,
+      "n_flagged": 25,
+      "basis": "mechanism",
+      "reason": "positive CDR charge is linked to nonspecific binding"
+    },
+    "polyreactivity_ova": {
+      "description": "Polyreactivity against ovalbumin",
+      "feature": "cdr_charge_ph7_4",
+      "risky_when": "high",
+      "boundary": 0.64,
+      "n_flagged": 25,
+      "basis": "mechanism",
+      "reason": "positive CDR charge is linked to nonspecific binding"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+Antibody developability agent
+Date: 2026-12-28 15:19
+Model: us.anthropic.claude-haiku-4-5-20251001-v1:0
+
+Question: "Does this antibody have any chemical liabilities, and are there properties that could make it hard to develop as a drug?"
+VH: QVKLQESGAELARPGASVKLSCKASGYTFTNYWMQWVKQRPGQGLDWIGAIYPGDGNTRYTHKFKGKATLTADKSSSTAYMQLSSLASEDSGVYYCARGEGNYAWFAYWGQGTTVTVSS
+VL: DIELTQSPASLSASVGETVTITCQASENIYSYLAWHQQKQGKSPQLLVYNAKTLAGGVSSRFSGSGSGTHFSLKIKSLQPEDFGIYYCQHHYGILPTFGGGTKLEIK
+
+REPORT
+------
+## Chemical Liabilities
+
+This antibody has **11 chemical-liability motifs**, including one high-severity hit:
+
+**High-severity:**
+- **Isomerization (DG)** at VH position 55: This is a high-risk motif for isomerization, which can alter the antibody's structure and function.
+
+**Medium-severity:**
+- **Deamidation (NT)** at VH position 57
+- **Isomerization (DS)** at VH position 90
+- **Oxidation**: 8 hits total (5 tryptophans in VH at positions 33, 36, 47, 105, 109; 1 methionine in VH at position 34; 1 methionine in VH at position 81; 1 tryptophan in VL at position 35). As general knowledge, oxidation of methionines and tryptophans is very common in antibodies, and the number alone says little about risk.
+
+**No hits for:**
+- N-glycosylation
+- Unpaired cysteines
+
+## Sequence-Derived Properties
+
+**Stability concerns:**
+- **VL instability index: 53.69** — This exceeds the usual ProtParam cutoff of 40 for predicted instability, suggesting the light chain may be less stable than typical.
+- **Fv instability index: 38.49** — Just below the cutoff, but the combined variable domain is borderline.
+- **VH instability index: 24.73** — The heavy chain is predicted to be stable.
+
+**Charge and pH behavior:**
+- **Fv pI: 8.91** — The combined variable domain is basic, well above physiological pH (7.4). This could increase viscosity and self-association risk at physiological conditions, though this is general knowledge about basic proteins.
+- **Fv net charge at pH 7.4: 4.58** — Positive charge, consistent with the basic pI.
+- **VH pI: 9.1** — The heavy chain is also basic.
+- **VL pI: 7.97** — The light chain is near neutral.
+
+**Hydropathy:**
+- **Fv GRAVY: −0.386** — The combined variable domain is hydrophilic overall.
+- **CDR GRAVY: −0.817** — The CDRs are notably hydrophilic.
+
+## Summary
+
+The main concerns are:
+1. **One high-severity isomerization motif (DG)** in the VH that could degrade the antibody over time.
+2. **VL predicted instability** (instability index 53.69), which could affect developability and shelf-life.
+3. **Basic pI (8.91)** of the Fv, which could increase viscosity and aggregation risk at physiological pH—a general property of basic proteins.
+
+These are sequence-based screens and cannot predict whether the isomerization or deamidation motifs will actually degrade in practice (that requires stress testing or mass-spectrometry data), whether the predicted VL instability manifests as actual instability, or whether the basic charge causes problems at a specific concentration. Structure, formulation, and empirical stability data would be needed to fully assess developability.
+
+TOOL RESULTS (the numbers the report may cite)
+------
+find_liabilities:
+chain  liability           motif     position  severity
+VH     oxidation           W               33  medium
+VH     oxidation           M               34  medium
+VH     oxidation           W               36  medium
+VH     oxidation           W               47  medium
+VH     isomerization       DG              55  high
+VH     deamidation         NT              57  medium
+VH     oxidation           M               81  medium
+VH     isomerization       DS              90  medium
+VH     oxidation           W              105  medium
+VH     oxidation           W              109  medium
+VL     oxidation           W               35  medium
+total hits 11, high severity 1
+VH: W x5, M x2, DG x1, DS x1, NT x1
+VL: W x1
+
+get_properties:
+property                   value
+vh_pi                        9.1
+vh_charge_ph7_4             3.51
+vh_charge_ph6_0             4.61
+vh_gravy                  -0.503
+vh_instability_index       24.73
+vl_pi                       7.97
+vl_charge_ph7_4             0.63
+vl_charge_ph6_0             3.08
+vl_gravy                  -0.257
+vl_instability_index       53.69
+fv_pi                       8.91
+fv_charge_ph7_4             4.58
+fv_charge_ph6_0             7.72
+fv_gravy                  -0.386
+fv_instability_index       38.49
+h_cdr1_len                     8
+h_cdr2_len                     8
+h_cdr3_len                    12
+l_cdr1_len                     6
+l_cdr2_len                     3
+l_cdr3_len                     9
+cdr_total_len                 46
+cdr_gravy                 -0.817
+cdr_charge_ph7_4           -1.39
+cdr_charge_ph6_0            0.01
+

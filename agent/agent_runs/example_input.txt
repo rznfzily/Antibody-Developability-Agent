@@ -1,0 +1,10 @@
+# Example input for the agent. To use it, copy this file to agent/agent_runs/inputs.txt, edit it, and run:
+#     python -m antibody_agent.agent
+# The report is printed and also written to agent/agent_runs/output.txt.
+# Lines starting with # are ignored. A sequence or question may continue on the next lines.
+# Sequences are sent to Amazon Bedrock. Do not use confidential sequences unless that is allowed.
+# This example is antibody GDPa1-001 from the GDPa1 panel.
+
+VH: QVKLQESGAELARPGASVKLSCKASGYTFTNYWMQWVKQRPGQGLDWIGAIYPGDGNTRYTHKFKGKATLTADKSSSTAYMQLSSLASEDSGVYYCARGEGNYAWFAYWGQGTTVTVSS
+VL: DIELTQSPASLSASVGETVTITCQASENIYSYLAWHQQKQGKSPQLLVYNAKTLAGGVSSRFSGSGSGTHFSLKIKSLQPEDFGIYYCQHHYGILPTFGGGTKLEIK
+Question: Is this antibody likely to be sticky or prone to self-association?
