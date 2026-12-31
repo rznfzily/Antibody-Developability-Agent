@@ -98,12 +98,6 @@ How it works:
 - **The loop** (`agent/agent.py`) is a Bedrock Converse tool-use loop: Claude asks for tools, the code runs them, the results go back, and Claude writes the report. It stops after 6 turns.
 - **The prompt** tells Claude to quote only numbers a tool returned, name the property or motif behind each claim, not to read or count the sequences itself, and to say what the tools cannot show, such as viscosity, whether a motif actually degrades in practice, or structure.
 
-What it does not do:
-- **It is not scored against assays.** The eval in `evaluation/results/` covers the three setups only. The agent's runs in `agent/agent_runs/` are a few hand-run questions, not a benchmark.
-- **Direction-of-risk statements are Claude's general knowledge**, not tool results. The prompt asks Claude to say so, but the statements can still vary between prompt versions.
-- **The liability scan is not scored against assays.** None of the ten GDPa1 assays measures chemical degradation, so there is nothing in this dataset to score it against.
-- **Claude's reports can contain mistakes, and nothing checks them automatically yet.** The history on one antibody with Claude Haiku 4.5, in hand-run questions: an early version that compared values with the 246 reference antibodies misread the percentiles (calling a value at the 25th percentile "more hydrophobic" than the median, when it is lower) and miscounted tryptophans from the hit list. Adding a direction word to each property and per-chain motif counts fixed both in a re-run. The reference comparison was then removed by design, so the agent needs no dataset files. In the raw-values version the numbers and counts were quoted correctly, but this is one antibody and a handful of runs, not proof.
-- **Which direction of a property means more risk is Claude's general knowledge**, not a tool result, and it is not stable. For the same antibody, the positive net charge was called unfavorable in some runs and protective in others, and in the last run the stickiness answer said a positive charge reduces self-association while the general screen said it may increase it. Claude also sometimes gives an overall rating ("unlikely to be sticky") despite the prompt.
 
 ## Use it from Claude Code
 
@@ -122,6 +116,8 @@ How it fits together:
 - `agent/tools.py` holds the two tools. The Bedrock agent and the MCP server both call that same code, so they return identical results.
 - `agent/mcp_server.py` is the server. It runs over stdio with `python -m antibody_agent.agent.mcp_server`.
 - `SKILL.md` is a short rulebook for Claude: which tool suits which question, quote only returned numbers, do not count residues, and say what the tools cannot show. Its rules mirror the agent's prompt.
+
+https://github.com/user-attachments/assets/6f9d6af2-21af-4070-a01a-78977f957229
 
 ## Layout
 
@@ -154,3 +150,7 @@ docs/                  what_it_does.png, the overview diagram at the top of this
 - Sequence only: VH and VL, with no constant region, structure or formulation.
 - Labels are within-dataset percentiles, so "risky" means worst 10% of this panel.
 - One Claude model family. The saved replies sit in a folder named for Claude Haiku 4.5, taken from the `.env` setting at the time. The model was not recorded for the no-tools run when it was made.
+
+
+
+
